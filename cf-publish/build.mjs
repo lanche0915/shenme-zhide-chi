@@ -38,10 +38,10 @@ writeFileSync(out+'app.js',js)
 writeFileSync(out+'index.html',readFileSync(source+'index.html','utf8').replace('菜单仅在当前设备处理，照片不会上传','照片只在本机识别，分享菜价由你决定').replace('稳妥均衡','用足预算'))
 writeFileSync(out+'_routes.json',JSON.stringify({version:1,include:['/api/prices'],exclude:[]}))
 writeFileSync(out+'_headers','/ocr/*\n  Cache-Control: public, max-age=604800\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  X-Frame-Options: DENY\n')
-const real=process.env.PRIVATE_NAME
+const real=process.env.PRIVATE_NAME || (/^[一-鿿]{2,4}$/.test(process.env.USERNAME || '') ? process.env.USERNAME : '')
 for(const file of [...allowed,'../functions/api/prices.js']){
  const data=readFileSync(out+file)
  if(data.length>25*1024*1024||(real && (file.includes(real)||data.includes(real)||data.includes(Buffer.from(real,'utf16le')))))throw Error('文件未通过检查')
 }
-if(!existsSync('wrangler.json'))copyFileSync('wrangler.base.json','wrangler.json')
+if(!existsSync('wrangler.json'))copyFileSync(existsSync('.local/wrangler.base.json') ? '.local/wrangler.base.json' : 'wrangler.base.json','wrangler.json')
 console.log('已核验静态文件 '+allowed.size+' 个，动态路由仅 /api/prices')
