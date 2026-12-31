@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>什么值得吃？ · 拍下菜单，配好一桌菜</title>
+<meta name="description" content="拍下或粘贴餐馆菜单，按人数、预算和口味搭配一桌菜。随时换菜，自动合计。">
+<meta name="theme-color" content="#fff9ed">
+<link rel="icon" href="./logo.svg">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header><nav class="wrap"><div class="brand"><img src="./logo.svg" alt="" width="43" height="43">什么值得吃？</div>
+<button id="history"><i data-i="history"></i>点菜记录</button><button id="help"><i data-i="help"></i><span>使用帮助</span></button></nav></header>
+<main class="wrap">
+<section class="intro">
+<div><h1>这一桌，<em>怎么点<svg viewBox="0 0 170 15" preserveAspectRatio="none" aria-hidden="true"><path fill="#ff572e" d="M1 11Q35 -2 157 3Q177 7 164 9Q64 5 9 15Z"/></svg></em>？</h1>
+<p>拍下菜单，按人数、预算和口味配一桌好菜。</p></div>
+<img src="./dinner.webp" width="1200" height="400" alt="">
+</section>
+<section class="panels" id="setup">
+<article id="menuPanel">
+<div class="heading"><h2><i data-i="menu"></i>添加菜单</h2><button class="link" id="sample"><i data-i="demo"></i>试试示例菜单</button></div>
+<div class="empty" id="empty">
+<div class="drop" id="drop"><img src="./menu.svg" alt=""><button class="red" id="upload"><i data-i="camera"></i>拍照或上传菜单</button>
+<small>支持多张图片<span class="desktop">，也可拖到这里</span></small></div>
+<div class="divider">或</div>
+<button class="outline" id="manual"><i data-i="edit"></i>手动输入或粘贴菜单</button>
+</div>
+<div id="loaded" hidden></div>
+<input hidden type="file" id="photos" accept="image/*" multiple>
+<input hidden type="file" id="camera" accept="image/*" capture="environment">
+</article>
+<article id="options">
+<div class="heading"><h2><i data-i="sliders"></i>用餐偏好</h2><button class="muted" id="reset"><i data-i="reset"></i>重置</button></div>
+<div class="duo">
+<div><label for="people">用餐人数</label><div class="field"><button id="minus" aria-label="减少人数"><i data-i="minus"></i></button><input id="people" aria-label="用餐人数" inputmode="numeric" type="number" min="1" max="30" value="2"><button id="plus" aria-label="增加人数"><i data-i="plus"></i></button></div></div>
+<div><label for="budget">整桌预算</label><div class="field cash">¥<input id="budget" inputmode="decimal" value="100" type="number" min="0" step=".01"><span>元</span></div></div>
+</div>
+<div><div class="label">忌口偏好 <span class="hint">可多选</span></div><div class="chips" id="avoid"></div></div>
+<div><div class="label">点菜风格</div><div class="modes" id="modes">
+<button data-mode="0"><i data-i="coin"></i>省钱优先</button>
+<button data-mode="1" aria-pressed="true"><i data-i="bowl"></i>稳妥均衡</button>
+<button data-mode="2"><i data-i="spark"></i>大胆尝鲜</button>
+</div></div>
+<div id="extra" hidden></div>
+<button class="red go" id="go"><i data-i="spark"></i>帮我配一桌</button>
+</article>
+</section>
+<section id="result" hidden></section>
+<footer><i data-i="shield"></i>菜单仅在当前设备处理，照片不会上传</footer>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="heading"><h2 id="modalTitle"></h2><button id="close" aria-label="关闭"><i data-i="x"></i></button></div><div id="body"></div></dialog>
+<div role="status" id="toast" hidden></div>
+</body></html>

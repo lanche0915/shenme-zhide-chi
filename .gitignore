@@ -1,0 +1,11 @@
+**/.env*
+**/.dev.vars*
+**/.wrangler/
+**/.local/
+**/node_modules/
+**/wrangler.json
+*.sqlite*
+*.db
+*.log
+/菜单实验/
+/识别复测/

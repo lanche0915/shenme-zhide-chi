@@ -1,0 +1,4 @@
+* -text
+*.onnx binary
+*.wasm binary
+*.webp binary
