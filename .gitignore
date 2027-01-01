@@ -4,6 +4,8 @@
 !/.gitignore
 !/README.md
 !/LICENSE
+!/ASSETS-LICENSE.md
+!/COMMERCIAL.md
 !/dian-cai/
 /dian-cai/*
 !/dian-cai/dist/
