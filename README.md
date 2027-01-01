@@ -40,3 +40,13 @@ npx wrangler pages dev public --port 8845
 在已经配置好的开发电脑上，`dian-cai/dist/` 与 `cf-publish/` 同属项目根目录下的一个 Git 仓库。直接在原位置修改代码。在 Codex 提交，或用 Git 选择要提交的文件后执行 `git commit`，本机的提交后钩子会把当前分支推送至私有仓库。保存文件或只暂存不会上传。
 
 推送失败时，本地提交仍然保留。用 `git status -sb` 查看状态，恢复网络或处理分支冲突后执行 `git push -u origin HEAD`。本机钩子位于 `.git/hooks/`，重新克隆或换电脑后不会自动安装。
+
+## 网站使用与源码授权
+
+**[什么值得吃？](https://shenme-zhide-chi.pages.dev/) 可供个人、学校和企业内部免费使用。** 可以分享官网链接、学习公开部分、在合法取得的范围内修改自用。不得将本仓库、网站资源或数据库整套复制后另行分发、部署或出售。网站可访问不代表后端或私人数据已获得公开许可。
+
+此仓库保持私有。已有仓库访问权限不等于取得对外发布权。商业集成、收费服务或其他经营用途须事先与[兰彻](https://github.com/lanche0915)另行签订授权。未来若单独发布可供非商业建站的前端，以该版本的明示许可为准。
+
+[免费使用条款与商业授权](./LICENSE) · [OCR 模型声明](./dian-cai/dist/ocr/model-license.txt) · [ONNX Runtime 许可](./dian-cai/dist/ocr/ort-license.txt) · [Paddle 许可](./dian-cai/dist/ocr/paddle-license.txt)
+
+第三方模型与运行库遵循各自的许可。发布时请保留相应声明，不要将真实菜单、订单、用户数据或生产配置作为示例公开。
